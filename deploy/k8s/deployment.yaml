@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: astraloom
+  namespace: astraloom
+  labels:
+    app: astraloom
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: astraloom
+  template:
+    metadata:
+      labels:
+        app: astraloom
+    spec:
+      containers:
+        - name: astraloom
+          image: huzjie/astraloom:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+              name: http
+          env:
+            - name: ASTRALOOM__PROVIDERS__DEFAULT
+              value: "mock"
+          volumeMounts:
+            - name: config
+              mountPath: /app/config.json
+              subPath: config.json
+            - name: data
+              mountPath: /data
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: config
+          configMap:
+            name: astraloom-config
+        - name: data
+          emptyDir: {}

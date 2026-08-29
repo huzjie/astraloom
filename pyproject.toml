@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astraloom"
+version = "1.0.0"
+description = "长时程多智能体协作平台（Long-Horizon Multi-Agent Collaboration Platform）"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "huzjie" }]
+keywords = ["multi-agent", "llm", "agent-orchestration", "collaboration", "long-horizon"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Topic :: Software Development :: Libraries",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110.0", "uvicorn>=0.29.0"]
+
+[tool.setuptools.packages.find]
+include = ["astraloom*"]

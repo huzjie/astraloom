@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# 运行时数据
+data/*.db
+data/queue/*.db
+data/logs/*.log
+data/checkpoints/*
+data/audit.jsonl
+
+# Node / Web
+node_modules/
+web/dist/
+sdk/dist/
+
+# 环境与密钥
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store

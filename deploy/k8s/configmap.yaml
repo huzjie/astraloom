@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: astraloom-config
+  namespace: astraloom
+data:
+  config.json: |
+    {
+      "server": {"host": "0.0.0.0", "port": 8000},
+      "providers": {"default": "mock"},
+      "memory": {"backend": "sqlite", "db_path": "/data/astraloom.db"},
+      "scheduler": {"max_workers": 4}
+    }

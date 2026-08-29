@@ -1,0 +1,29 @@
+replicaCount: 1
+
+image:
+  repository: huzjie/astraloom
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+config:
+  providers:
+    default: mock
+  memory:
+    backend: sqlite
+    db_path: /data/astraloom.db
+
+ingress:
+  enabled: false
+  host: astraloom.example.com

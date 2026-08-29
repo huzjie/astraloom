@@ -1,0 +1,8 @@
+astraloom 已部署。
+
+查看服务：
+  kubectl port-forward service/{{ include "astraloom.fullname" . }} 8000:{{ .Values.service.port }}
+
+访问控制面：
+  http://localhost:8000/healthz
+  http://localhost:8000/api/v1/summary

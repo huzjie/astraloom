@@ -1,0 +1,14 @@
+{
+  "name": "@astraloom/sdk",
+  "version": "1.0.0",
+  "description": "astraloom 长时程多智能体协作平台 TypeScript SDK",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}

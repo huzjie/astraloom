@@ -1,0 +1,10 @@
+{
+  "server": {"host": "0.0.0.0", "port": 8000},
+  "scheduler": {"max_workers": 4, "poll_interval_s": 1.0, "queue_dir": "data/queue"},
+  "memory": {"backend": "sqlite", "db_path": "data/astraloom.db", "checkpoint_dir": "data/checkpoints"},
+  "collaboration": {"default_topology": "sequential", "max_debate_rounds": 3, "consensus_threshold": 0.6},
+  "goals": {"max_depth": 5, "max_subgoals": 12},
+  "security": {"default_deny": true, "audit_log": "data/audit.jsonl"},
+  "providers": {"default": "mock"},
+  "logging": {"level": "INFO"}
+}

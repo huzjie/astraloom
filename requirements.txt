@@ -1,0 +1,4 @@
+# astraloom 内核为纯 Python 标准库，零强制第三方依赖。
+# 以下为可选依赖：安装后启用 FastAPI 控制面；不装则自动回退到纯标准库 HTTP 服务。
+fastapi>=0.110.0
+uvicorn>=0.29.0

@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  astraloom:
+    build: .
+    image: huzjie/astraloom:latest
+    container_name: astraloom
+    ports:
+      - "8000:8000"
+    environment:
+      ASTRALOOM__PROVIDERS__DEFAULT: mock
+      ASTRALOOM__MEMORY__BACKEND: sqlite
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: astraloom-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - astraloom
+    restart: unless-stopped
